@@ -1,0 +1,1418 @@
+/* =========================================================
+   NEXUS PROVEEDORES
+   PÁGINA DE PROVEEDOR
+========================================================= */
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family:
+        "Segoe UI",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: #071b4d;
+
+    background: #f5f8ff;
+
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+
+    --azul: #062b78;
+
+    --azul-oscuro: #031b4e;
+
+    --azul-claro: #1769ff;
+
+    --azul-suave: #eaf1ff;
+
+    --blanco: #ffffff;
+
+    --gris: #64748b;
+
+    --borde:
+        rgba(6, 43, 120, .10);
+
+    --sombra:
+        0 20px 55px
+        rgba(3, 27, 78, .12);
+
+    --transicion:
+        .35s cubic-bezier(.4, 0, .2, 1);
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 78px;
+
+    z-index: 1000;
+
+    background:
+        rgba(255, 255, 255, .88);
+
+    backdrop-filter:
+        blur(18px);
+
+    -webkit-backdrop-filter:
+        blur(18px);
+
+    border-bottom:
+        1px solid
+        rgba(6, 43, 120, .08);
+}
+
+
+.nav-container {
+
+    width: 90%;
+
+    max-width: 1400px;
+
+    height: 100%;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo img {
+
+    width: 145px;
+
+    transition:
+        transform .3s ease;
+}
+
+
+.logo:hover img {
+
+    transform:
+        scale(1.04);
+}
+
+
+/* =========================================================
+   MENU
+========================================================= */
+
+.menu {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    list-style: none;
+}
+
+
+.menu a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding:
+        11px 17px;
+
+    border-radius: 12px;
+
+    color:
+        var(--azul);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition:
+        var(--transicion);
+}
+
+
+.menu a:hover {
+
+    color: white;
+
+    background:
+        var(--azul);
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.page-header {
+
+    position: relative;
+
+    min-height: 430px;
+
+    padding:
+        150px 20px 80px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(23, 105, 255, .14),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at 85% 70%,
+            rgba(6, 43, 120, .10),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            135deg,
+            #f8fbff,
+            #eaf1ff
+        );
+}
+
+
+/* =========================================================
+   DECORACIÓN HEADER
+========================================================= */
+
+.page-header::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(23, 105, 255, .07);
+
+    top: -280px;
+
+    right: -100px;
+}
+
+
+.page-header::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(6, 43, 120, .05);
+
+    bottom: -180px;
+
+    left: -100px;
+}
+
+
+.page-header-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 800px;
+
+    animation:
+        aparecer .8s ease forwards;
+}
+
+
+/* =========================================================
+   ANIMACIÓN
+========================================================= */
+
+@keyframes aparecer {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =========================================================
+   BOTÓN VOLVER
+========================================================= */
+
+.back-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 30px;
+
+    padding:
+        10px 16px;
+
+    color:
+        var(--azul);
+
+    background:
+        white;
+
+    border:
+        1px solid var(--borde);
+
+    border-radius:
+        50px;
+
+    font-size:
+        13px;
+
+    font-weight:
+        700;
+
+    box-shadow:
+        0 8px 20px
+        rgba(3, 27, 78, .07);
+
+    transition:
+        var(--transicion);
+}
+
+
+.back-button:hover {
+
+    color: white;
+
+    background:
+        var(--azul);
+
+    transform:
+        translateX(-4px);
+}
+
+
+/* =========================================================
+   CATEGORÍA
+========================================================= */
+
+.category {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 18px;
+
+    color:
+        var(--azul-claro);
+
+    font-size:
+        12px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        2px;
+}
+
+
+/* =========================================================
+   TÍTULO HEADER
+========================================================= */
+
+.page-header h1 {
+
+    font-size:
+        clamp(40px, 6vw, 65px);
+
+    line-height:
+        1.05;
+
+    letter-spacing:
+        -2px;
+
+    color:
+        var(--azul-oscuro);
+}
+
+
+.page-header h1 span {
+
+    color:
+        var(--azul-claro);
+}
+
+
+.page-header p {
+
+    max-width:
+        620px;
+
+    margin:
+        20px auto 0;
+
+    color:
+        var(--gris);
+
+    font-size:
+        17px;
+
+    line-height:
+        1.7;
+}
+
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+========================================================= */
+
+.main-container {
+
+    width:
+        90%;
+
+    max-width:
+        1400px;
+
+    margin:
+        100px auto;
+}
+
+
+/* =========================================================
+   TÍTULO DE SECCIÓN
+========================================================= */
+
+.section-title {
+
+    margin-bottom:
+        50px;
+
+    text-align:
+        center;
+}
+
+
+.section-title span {
+
+    display:
+        inline-block;
+
+    margin-bottom:
+        12px;
+
+    color:
+        var(--azul-claro);
+
+    font-size:
+        12px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        2px;
+}
+
+
+.section-title h2 {
+
+    color:
+        var(--azul-oscuro);
+
+    font-size:
+        clamp(32px, 4vw, 48px);
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.card-group {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(6, 1fr);
+
+    gap:
+        28px;
+}
+
+
+/* =========================================================
+   TARJETAS
+========================================================= */
+
+.card {
+
+    min-width:
+        0;
+
+    background:
+        white;
+
+    border:
+        1px solid
+        rgba(6, 43, 120, .07);
+
+    border-radius:
+        24px;
+
+    overflow:
+        hidden;
+
+    box-shadow:
+        var(--sombra);
+
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease;
+
+    animation:
+        cardEntrada .7s ease both;
+}
+
+
+/* =========================================================
+   PRIMERA FILA
+   3 TARJETAS
+========================================================= */
+
+.card:nth-child(1) {
+
+    grid-column:
+        span 2;
+}
+
+
+.card:nth-child(2) {
+
+    grid-column:
+        span 2;
+}
+
+
+.card:nth-child(3) {
+
+    grid-column:
+        span 2;
+}
+
+
+/* =========================================================
+   SEGUNDA FILA
+   2 TARJETAS CENTRADAS
+========================================================= */
+
+.card:nth-child(4) {
+
+    grid-column:
+        2 / span 2;
+}
+
+
+.card:nth-child(5) {
+
+    grid-column:
+        4 / span 2;
+}
+
+
+/* =========================================================
+   ANIMACIÓN TARJETAS
+========================================================= */
+
+@keyframes cardEntrada {
+
+    from {
+
+        opacity:
+            0;
+
+        transform:
+            translateY(25px);
+    }
+
+    to {
+
+        opacity:
+            1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =========================================================
+   HOVER TARJETA
+========================================================= */
+
+.card:hover {
+
+    transform:
+        translateY(-9px);
+
+    box-shadow:
+        0 30px 65px
+        rgba(3, 27, 78, .18);
+}
+
+
+/* =========================================================
+   IMAGEN DE LA TARJETA
+========================================================= */
+
+.image-container {
+
+    position:
+        relative;
+
+    width:
+        100%;
+
+    height:
+        270px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    overflow:
+        hidden;
+
+    background:
+        #ffffff;
+}
+
+
+/* =========================================================
+   IMAGEN CENTRADA
+========================================================= */
+
+.card-img-top {
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    object-fit:
+        contain;
+
+    object-position:
+        center;
+
+    display:
+        block;
+
+    padding:
+        15px;
+
+    transition:
+        transform .5s ease;
+}
+
+
+/* =========================================================
+   ZOOM SUAVE
+========================================================= */
+
+.card:hover .card-img-top {
+
+    transform:
+        scale(1.04);
+}
+
+
+/* =========================================================
+   NÚMERO DEL PRODUCTO
+========================================================= */
+
+.product-number {
+
+    position:
+        absolute;
+
+    top:
+        18px;
+
+    right:
+        18px;
+
+    width:
+        42px;
+
+    height:
+        42px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    color:
+        white;
+
+    background:
+        rgba(3, 27, 78, .78);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, .25);
+
+    border-radius:
+        12px;
+
+    backdrop-filter:
+        blur(10px);
+
+    font-size:
+        12px;
+
+    font-weight:
+        800;
+}
+
+
+/* =========================================================
+   CUERPO DE LA TARJETA
+========================================================= */
+
+.card-body {
+
+    padding:
+        25px 25px 20px;
+}
+
+
+/* =========================================================
+   CATEGORÍA DEL PRODUCTO
+========================================================= */
+
+.product-category {
+
+    color:
+        var(--azul-claro);
+
+    font-size:
+        11px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        1.5px;
+}
+
+
+/* =========================================================
+   NOMBRE DEL PRODUCTO
+========================================================= */
+
+.card-title {
+
+    margin:
+        8px 0 13px;
+
+    color:
+        var(--azul-oscuro);
+
+    font-size:
+        25px;
+
+    line-height:
+        1.15;
+}
+
+
+/* =========================================================
+   NOMBRE DEL PROVEEDOR
+========================================================= */
+
+.provider-name {
+
+    display:
+        flex;
+
+    align-items:
+        flex-start;
+
+    gap:
+        9px;
+
+    min-height:
+        40px;
+
+    color:
+        #334155;
+
+    font-size:
+        15px;
+
+    line-height:
+        1.4;
+}
+
+
+.provider-name i {
+
+    margin-top:
+        3px;
+
+    color:
+        var(--azul-claro);
+}
+
+
+/* =========================================================
+   INFORMACIÓN
+========================================================= */
+
+.info {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        13px;
+
+    margin-top:
+        20px;
+
+    padding-top:
+        18px;
+
+    border-top:
+        1px solid
+        #e8edf5;
+}
+
+
+.info-item {
+
+    display:
+        flex;
+
+    align-items:
+        flex-start;
+
+    gap:
+        11px;
+
+    color:
+        var(--gris);
+
+    font-size:
+        13px;
+
+    line-height:
+        1.5;
+}
+
+
+.info-item i {
+
+    flex:
+        0 0 18px;
+
+    margin-top:
+        2px;
+
+    color:
+        var(--azul-claro);
+}
+
+
+/* =========================================================
+   DISPONIBILIDAD
+========================================================= */
+
+.availability {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        8px;
+
+    margin-top:
+        18px;
+
+    padding:
+        10px 12px;
+
+    color:
+        var(--azul);
+
+    background:
+        var(--azul-suave);
+
+    border-radius:
+        10px;
+
+    font-size:
+        12px;
+
+    font-weight:
+        700;
+}
+
+
+.availability i {
+
+    color:
+        var(--azul-claro);
+}
+
+
+/* =========================================================
+   RATING
+========================================================= */
+
+.rating-box {
+
+    padding:
+        20px 25px 24px;
+
+    background:
+        #f8faff;
+
+    border-top:
+        1px solid
+        #edf1f7;
+
+    text-align:
+        center;
+}
+
+
+.rating-box h3 {
+
+    margin-bottom:
+        10px;
+
+    color:
+        var(--azul-oscuro);
+
+    font-size:
+        14px;
+}
+
+
+/* =========================================================
+   ESTRELLAS
+========================================================= */
+
+.stars {
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    gap:
+        5px;
+}
+
+
+.star {
+
+    cursor:
+        pointer;
+
+    color:
+        #cbd5e1;
+
+    font-size:
+        28px;
+
+    line-height:
+        1;
+
+    transition:
+        transform .2s ease,
+        color .2s ease;
+}
+
+
+.star:hover {
+
+    color:
+        #fbbf24;
+
+    transform:
+        scale(1.15);
+}
+
+
+/* =========================================================
+   TEXTO DE CALIFICACIÓN
+========================================================= */
+
+.rating-text {
+
+    margin-top:
+        9px;
+
+    color:
+        var(--gris);
+
+    font-size:
+        12px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+
+    margin-top:
+        80px;
+
+    padding:
+        40px 20px;
+
+    background:
+        #020f2d;
+
+    color:
+        white;
+}
+
+
+.footer-container {
+
+    width:
+        90%;
+
+    max-width:
+        1200px;
+
+    margin:
+        auto;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        30px;
+}
+
+
+.footer-container img {
+
+    width:
+        140px;
+
+    filter:
+        invert(1);
+
+    mix-blend-mode:
+        screen;
+}
+
+
+.footer-container p {
+
+    color:
+        rgba(255,255,255,.5);
+
+    font-size:
+        13px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+    .card-group {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .card:nth-child(1),
+    .card:nth-child(2),
+    .card:nth-child(3),
+    .card:nth-child(4),
+    .card:nth-child(5) {
+
+        grid-column:
+            auto;
+    }
+
+
+    .card:nth-child(5) {
+
+        grid-column:
+            1 / -1;
+
+        width:
+            50%;
+
+        margin:
+            auto;
+    }
+
+
+    .image-container {
+
+        height:
+            250px;
+    }
+
+
+    .card-img-top {
+
+        padding:
+            12px;
+    }
+}
+
+
+/* =========================================================
+   CELULAR
+========================================================= */
+
+@media (max-width: 650px) {
+
+    /* NAVBAR */
+
+    .navbar {
+
+        height:
+            70px;
+    }
+
+
+    .nav-container {
+
+        width:
+            92%;
+    }
+
+
+    .logo img {
+
+        width:
+            115px;
+    }
+
+
+    .menu {
+
+        gap:
+            4px;
+    }
+
+
+    .menu a {
+
+        padding:
+            9px;
+
+        font-size:
+            12px;
+    }
+
+
+    .menu a i {
+
+        display:
+            none;
+    }
+
+
+    /* HEADER */
+
+    .page-header {
+
+        min-height:
+            420px;
+
+        padding:
+            125px 20px 70px;
+    }
+
+
+    .page-header h1 {
+
+        font-size:
+            42px;
+    }
+
+
+    .page-header p {
+
+        font-size:
+            15px;
+    }
+
+
+    /* CONTENEDOR */
+
+    .main-container {
+
+        width:
+            92%;
+
+        margin:
+            70px auto;
+    }
+
+
+    /* TÍTULO */
+
+    .section-title {
+
+        margin-bottom:
+            35px;
+    }
+
+
+    .section-title h2 {
+
+        font-size:
+            32px;
+    }
+
+
+    /* GRID */
+
+    .card-group {
+
+        grid-template-columns:
+            1fr;
+
+        gap:
+            22px;
+    }
+
+
+    .card:nth-child(1),
+    .card:nth-child(2),
+    .card:nth-child(3),
+    .card:nth-child(4),
+    .card:nth-child(5) {
+
+        grid-column:
+            auto;
+    }
+
+
+    .card:nth-child(5) {
+
+        width:
+            100%;
+    }
+
+
+    /* IMÁGENES */
+
+    .image-container {
+
+        height:
+            260px;
+    }
+
+
+    .card-img-top {
+
+        padding:
+            10px;
+    }
+
+
+    /* TARJETA */
+
+    .card-title {
+
+        font-size:
+            23px;
+    }
+
+
+    /* FOOTER */
+
+    .footer-container {
+
+        flex-direction:
+            column;
+
+        text-align:
+            center;
+    }
+
+}
+
+
+/* =========================================================
+   CELULAR PEQUEÑO
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .page-header h1 {
+
+        font-size:
+            35px;
+    }
+
+
+    .page-header p {
+
+        font-size:
+            14px;
+    }
+
+
+    .card-body {
+
+        padding:
+            22px 18px 18px;
+    }
+
+
+    .rating-box {
+
+        padding:
+            18px;
+    }
+
+
+    .star {
+
+        font-size:
+            25px;
+    }
+
+
+    .image-container {
+
+        height:
+            230px;
+    }
+
+}
